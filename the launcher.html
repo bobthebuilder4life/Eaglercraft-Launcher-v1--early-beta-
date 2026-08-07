@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eaglercraft launcher v1</title>
+    <style>
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: "Lucida Console", Monaco, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 30px;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+        .menu-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 40px 0;
+        }
+
+        .menu-item {
+            padding: 2px 5px;
+            margin-bottom: 2px;
+            cursor: pointer;
+            width: fit-content;
+            text-decoration: none;
+            display: block;
+            color: #ffffff;
+        }
+        .menu-item.selected {
+            background-color: #aaaaaa;
+            color: #000000;
+        }
+        .spacer {
+            height: 25px;
+        }
+        .footer {
+            border-top: 1px dashed #555555;
+            padding-top: 20px;
+            max-width: 650px;
+        }
+
+        .description-text {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        Eaglercraft launcher menu v1.<br>
+        Use arrows or mouse to choose options.
+    </div>
+
+    <nav class="menu-list" id="launcherMenu">
+        <a href="https://thecookeringyt.github.io/Eaglercraft-1.5.2/Eaglercraft%201.5.html" class="menu-item selected" data-desc="Start Eaglercraft 1.5.2 (Beta).">
+            Eaglercraft 1.5.2 (Beta)
+        </a>
+        <a href="https://overline.is-a.dev/Eaglercraft-1.8.8/" class="menu-item" data-desc="Start Eaglercraft 1.8.8 (Standard).">
+            Eaglercraft 1.8.8
+        </a>
+        <a href="https://bobthebuilder4life.github.io/ybtgtvtvbtgvbt/" class="menu-item" data-desc="Start Wurstx (hacked ver off eaglercaft 1.8.8).">
+            wurstx (based on 1.8.8)
+        </a>
+        <a href="https://galacticclient.github.io/Galactic-Client/Galactic-Client-6.6.0.html" class="menu-item" data-desc="Start Galactic client (hacked client also).">
+            Galactic client (based on 1.12)
+        </a>
+        <div class="spacer"></div>
+
+        </a>
+        
+        <div class="spacer"></div>
+
+        </a>
+    </nav>
+
+    <div class="footer">
+        <span id="description">Description: js play ts dude.</span>
+    </div>
+</div>
+
+<script>
+    const menuItems = document.querySelectorAll('.menu-item');
+    const descBox = document.getElementById('description');
+    let currentIndex = 0;
+
+    function updateSelection(index) {
+        menuItems.forEach(item => item.classList.remove('selected'));
+        menuItems[index].classList.add('selected');
+        
+        const newDesc = menuItems[index].getAttribute('data-desc');
+        descBox.innerHTML = `Description: <strong>${newDesc}</strong>`;
+        currentIndex = index;
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            let next = currentIndex + 1;
+            if (next >= menuItems.length) next = 0;
+            updateSelection(next);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            let prev = currentIndex - 1;
+            if (prev < 0) prev = menuItems.length - 1;
+            updateSelection(prev);
+        } else if (e.key === 'Enter') {
+            window.location.href = menuItems[currentIndex].href;
+        }
+    });
+
+    menuItems.forEach((item, index) => {
+        item.addEventListener('mouseenter', () => {
+            updateSelection(index);
+        });
+    });
+</script>
+
+</body>
+</html>
